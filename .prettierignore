@@ -1,0 +1,13 @@
+# Build outputs / generated artifacts
+node_modules/
+dist/
+test-results/
+playwright-report/
+blob-report/
+.auth/
+
+# Skills are prose playbooks, not source
+.agents/
+
+# Lockfile
+package-lock.json

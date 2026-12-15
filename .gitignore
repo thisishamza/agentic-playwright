@@ -1,0 +1,27 @@
+
+# Playwright
+node_modules/
+.freebuff/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+# Generated auth storage state (produced by tests/app/auth.setup.ts)
+/.auth/
+
+# Environment files (keep .env.example as the template)
+env/.env.*
+!env/.env.example
+
+dist/
+
+# Husky internal state
+.husky/_
+
+# Local IDE settings
+/.idea/
+
+# Playwright MCP session artifacts
+/.playwright-mcp/

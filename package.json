@@ -1,0 +1,52 @@
+{
+    "name": "toolshop-playwright",
+    "version": "1.1.0",
+    "description": "TypeScript Playwright UI automation for practicesoftwaretesting.com (Toolshop).",
+    "private": true,
+    "scripts": {
+        "test": "playwright test",
+        "test:smoke": "playwright test --grep @smoke",
+        "test:regression": "playwright test --grep @regression",
+        "test:e2e": "playwright test --project=chromium-e2e",
+        "test:headed": "playwright test --headed",
+        "test:ui": "playwright test --ui",
+        "test:debug": "playwright test --debug",
+        "report": "playwright show-report",
+        "lint": "eslint . --max-warnings 0",
+        "lint:fix": "eslint . --fix",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "typecheck": "tsc --noEmit",
+        "install:browsers": "playwright install --with-deps chromium",
+        "postinstall": "is-ci || husky"
+    },
+    "devDependencies": {
+        "@faker-js/faker": "^10.6.0",
+        "@playwright/test": "^1.62.1",
+        "@types/node": "^22.7.0",
+        "@typescript-eslint/eslint-plugin": "^8.77.0",
+        "@typescript-eslint/parser": "^8.77.0",
+        "eslint": "^10.17.0",
+        "eslint-config-prettier": "^10.2.0",
+        "eslint-plugin-playwright": "^2.12.3",
+        "eslint-plugin-prettier": "^5.5.7",
+        "husky": "^9.1.7",
+        "is-ci": "^4.1.0",
+        "lint-staged": "^17.7.1",
+        "prettier": "^3.10.3",
+        "typescript": "^5.9.3"
+    },
+    "dependencies": {
+        "dotenv": "^18.0.10",
+        "zod": "^4.6.7"
+    },
+    "lint-staged": {
+        "*.{ts,mts,js}": [
+            "eslint --fix --max-warnings 0 --no-warn-ignored",
+            "prettier --write"
+        ]
+    },
+    "engines": {
+        "node": ">=22"
+    }
+}
