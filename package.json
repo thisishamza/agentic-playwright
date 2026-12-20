@@ -8,6 +8,7 @@
         "test:smoke": "playwright test --grep @smoke",
         "test:regression": "playwright test --grep @regression",
         "test:e2e": "playwright test --project=chromium-e2e",
+        "test:api": "playwright test --project=api",
         "test:headed": "playwright test --headed",
         "test:ui": "playwright test --ui",
         "test:debug": "playwright test --debug",

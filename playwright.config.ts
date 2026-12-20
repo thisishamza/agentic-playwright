@@ -53,16 +53,32 @@ export default defineConfig({
     },
 
     projects: [
+        /* API auth setup: mints the token over HTTP, no browser */
+        {
+            name: 'setup-api',
+            testMatch: /auth-api\.setup\.ts$/,
+        },
+
         /* UI auth setup: signs in through the browser and saves the storage state */
         {
             name: 'setup',
             testMatch: /auth\.setup\.ts$/,
         },
 
+        /* API specs: request context only, no browser storage state */
+        {
+            name: 'api',
+            testMatch: /[\\/]api[\\/].*\.spec\.ts$/,
+            dependencies: ['setup-api'],
+        },
+
         /* Anonymous UI specs and the pure helper checks. No auth dependency. */
         {
             name: 'chromium',
-            testIgnore: /[\\/]e2e[\\/].*\.spec\.ts$/,
+            testIgnore: [
+                /[\\/]e2e[\\/].*\.spec\.ts$/,
+                /[\\/]api[\\/].*\.spec\.ts$/,
+            ],
             use: { ...devices['Desktop Chrome'] },
         },
 

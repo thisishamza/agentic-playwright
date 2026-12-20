@@ -1,3 +1,5 @@
+import { mergeTests } from '@playwright/test';
+import { test as apiRequestFixture } from '../api/api-request-fixture';
 import { test as pageObjectFixture } from './page-object-fixture';
 
 /**
@@ -5,9 +7,9 @@ import { test as pageObjectFixture } from './page-object-fixture';
  * never from `@playwright/test`.
  *
  * Fixture sets are merged here as they are added: today the page-object
- * fixtures. A request fixture would be merged in the same way, so specs keep
- * one import path.
+ * fixtures and the API request fixture. A helper-fixture file would be merged
+ * in the same way, so specs keep one import path.
  */
-export const test = pageObjectFixture;
+export const test = mergeTests(pageObjectFixture, apiRequestFixture);
 
-export { expect } from '@playwright/test';
+export { expect, request } from '@playwright/test';
