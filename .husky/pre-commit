@@ -1,0 +1,4 @@
+npx lint-staged
+npm run --silent typecheck
+npm run --silent check:skills
+npm run --silent check:version
