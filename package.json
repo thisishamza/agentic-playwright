@@ -18,6 +18,9 @@
         "format": "prettier --write .",
         "format:check": "prettier --check .",
         "typecheck": "tsc --noEmit",
+        "check:skills": "node scripts/check-skills.js",
+        "check:version": "node scripts/check-version.js",
+        "version:stamp": "node scripts/stamp-version.js",
         "install:browsers": "playwright install --with-deps chromium",
         "postinstall": "is-ci || husky"
     },
